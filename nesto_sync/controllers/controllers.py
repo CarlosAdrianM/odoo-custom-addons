@@ -196,7 +196,8 @@ class NestoSyncController(http.Controller):
                 return tabla_to_entity[tabla]
 
             # Tablas conocidas que Odoo no procesa (otros consumidores las manejan)
-            tablas_ignoradas = {'PrestashopProductos'}
+            # 'Ofertas': ofertas N+M para el carrito de la tienda; a Odoo no le interesan
+            tablas_ignoradas = {'PrestashopProductos', 'Ofertas'}
             if tabla in tablas_ignoradas:
                 _logger.info(
                     f"Tabla '{tabla}' conocida pero no procesada en Odoo, ignorando"
