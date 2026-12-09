@@ -1,9 +1,17 @@
 {
     'name': 'Nesto Sync',
-    'version': '2.12.1',  # 2.12.1: la Tabla «Ofertas» se ignora (ACK sin procesar)
+    'version': '2.12.2',  # 2.12.2: la foto del producto no se vuelve a descargar ni a escribir si no ha cambiado
     'summary': 'Sincronización bidireccional de tablas entre Nesto y Odoo via Google Pub/Sub',
     'description': '''
         Módulo de sincronización bidireccional entre Nesto y Odoo
+
+        Versión 2.12.2 (2026-12-09):
+        - Productos: la foto ya no se descarga ni se reescribe en cada mensaje. La
+          comprobación «la URL no ha cambiado» no se cumplía nunca (el procesador no
+          pasaba el producto existente) y la imagen descargada se daba siempre por
+          distinta (bytes frente a texto). En una semana eran unas 12.400 descargas
+          y reescrituras de fotos idénticas. Si la URL coincide pero el producto no
+          tiene imagen, se vuelve a intentar la descarga.
 
         Versión 2.12.1 (2026-12-09):
         - La Tabla «Ofertas» (ofertas N+M para el carrito de la tienda) se ignora: se

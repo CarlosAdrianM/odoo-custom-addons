@@ -483,6 +483,17 @@ class UrlToImageTransformer:
     OPTIMIZACIÓN: Solo descarga si la URL cambió respecto a url_imagen_actual
     """
 
+    @staticmethod
+    def _producto_existente(context):
+        """El producto de Odoo al que se refiere el mensaje, o None si aún no existe."""
+        env = context.get('env')
+        referencia = (context.get('message') or {}).get('Producto')
+        if env is None or isinstance(referencia, dict) or referencia in (None, ''):
+            return None
+        producto = env['product.template'].sudo().with_context(active_test=False).search(
+            [('producto_externo', '=', str(referencia).strip())], limit=1)
+        return producto or None
+
     def transform(self, value, context):
         """
         Descarga imagen desde URL y la convierte a base64 (solo si cambió la URL)
@@ -524,12 +535,16 @@ class UrlToImageTransformer:
             _logger.info(f"URL de imagen sin foto en la tienda ({url}): no se toca la imagen")
             return {}
 
-        # OPTIMIZACIÓN: Verificar si la URL cambió
-        existing_record = context.get('existing_record')
+        # OPTIMIZACIÓN: si la URL es la que ya se descargó y el producto tiene imagen,
+        # no se vuelve a descargar. El procesador no pasa 'existing_record', así que
+        # se busca aquí el producto: sin esto la comprobación no se cumplía nunca y
+        # cada mensaje de Productos descargaba la foto de la tienda y la reescribía.
+        # Si la URL coincide pero no hay imagen (una descarga anterior falló), se reintenta.
+        existing_record = context.get('existing_record') or self._producto_existente(context)
         if existing_record and hasattr(existing_record, 'url_imagen_actual'):
             url_actual = existing_record.url_imagen_actual
-            if url_actual == url:
-                _logger.info(f"URL de imagen no cambió ({url}), no se descarga nuevamente")
+            if url_actual == url and existing_record.image_1920:
+                _logger.debug(f"URL de imagen no cambió ({url}), no se descarga nuevamente")
                 # No retornar nada para que no se sobrescriba la imagen
                 return {}
 
