@@ -354,8 +354,23 @@ class GenericEntityService:
             # Convertir a string para comparar
             return str(current_value) != str(new_value)
 
+        # Campos binarios (imágenes): Odoo devuelve el base64 como bytes y el mensaje
+        # lo trae como texto, así que la comparación directa daba siempre «distinto»
+        # y la misma imagen se reescribía en cada mensaje.
+        if field_type == 'binary':
+            return self._binario_normalizado(current_value) != self._binario_normalizado(new_value)
+
         # Por defecto, comparación directa
         return current_value != new_value
+
+    @staticmethod
+    def _binario_normalizado(valor):
+        """El contenido de un campo binario como bytes, venga como bytes, texto o vacío."""
+        if not valor:
+            return b''
+        if isinstance(valor, str):
+            valor = valor.encode('ascii', errors='ignore')
+        return bytes(valor).strip()
 
     def _contexto_de_escritura(self):
         """
