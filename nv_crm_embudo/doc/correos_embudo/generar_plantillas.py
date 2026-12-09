@@ -13,7 +13,8 @@ Lo que hace con cada HTML:
 - [NOMBRE] y [NOMBRE DE LA VENDEDORA] a expresiones QWeb;
 - las imágenes de assets/ a URL absoluta del servidor (/nv_crm_embudo/static/src/img/);
 - de los dos cierres (FINAL A / FINAL B) deja uno solo con t-if / t-else, a todo el ancho;
-- tras la firma, la posdata de la app (POSDATA_APP, igual en todos los correos);
+- tras la firma, la posdata de la app (POSDATA_APP, igual en todos los correos): a quien ya
+  compra le explica cómo identificarse; al lead sin compras solo le invita, sin hablar de eso;
 - el aviso del pie se sustituye por el pie legal con el enlace de baja;
 - los enlaces a la tienda llevan utm_source, utm_medium, utm_campaign (embudo_01, 02...) y
   utm_content (inicio, articulo, contacto), para verlos como campaña en Google Analytics.
@@ -72,7 +73,7 @@ CABECERA_QWEB = (
 # Posdata de la app (decisión de Carlos 05/11/26). De tú, como el cuerpo de Marketing. Va en los dos
 # finales: todos los leads tienen ficha de cliente en la app. Solo Android: no hay enlace de iOS.
 # Va tras la firma, con el mismo separador que «Responde a este correo…».
-POSDATA_APP = '''<p style="margin:22px 0 0; padding-top:18px; border-top:1px solid #dddddd; font-size:14px; line-height:22px; color:#555555;"><strong style="color:#222222;">PD:</strong> Tienes los protocolos en vídeo de nuestras marcas en la app de Nueva Visión. Entra con tu correo y tu NIF, sin contraseña. Descárgala aquí: <a t-att-href="nv_url_app" target="_blank" style="color:#BD052B; font-weight:600; text-decoration:underline;">Android</a></p>'''
+POSDATA_APP = '''<p style="margin:22px 0 0; padding-top:18px; border-top:1px solid #dddddd; font-size:14px; line-height:22px; color:#555555;"><strong style="color:#222222;">PD:</strong><t t-if="nv_ya_compra"> Tienes los protocolos en vídeo de nuestras marcas en la app de Nueva Visión. Para entrar no hay contraseñas: escribe el correo en el que recibes este mensaje y te llegará un código de 6 cifras (mira en correo no deseado si tarda). Si te pide el NIF, es el que aparece en tus facturas. Descárgala aquí: </t><t t-else=""> En la app de Nueva Visión tienes protocolos en vídeo de nuestras marcas, que puedes ver sin registrarte. Descárgala aquí: </t><a t-att-href="nv_url_app" target="_blank" style="color:#BD052B; font-weight:600; text-decoration:underline;">Android</a></p>'''
 
 FIRMA_FIN = '<span style="color:#777777;">Nueva Visión</span></p>'
 SALTO_PD = '\n' + ' ' * 14
