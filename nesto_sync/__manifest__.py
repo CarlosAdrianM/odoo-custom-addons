@@ -1,9 +1,14 @@
 {
     'name': 'Nesto Sync',
-    'version': '2.12.0',  # 2.12.0: Direccion2 y TipoLugar (NestoAPI#874); kits con componentes de baja; URL sin foto
+    'version': '2.12.1',  # 2.12.1: la Tabla «Ofertas» se ignora (ACK sin procesar)
     'summary': 'Sincronización bidireccional de tablas entre Nesto y Odoo via Google Pub/Sub',
     'description': '''
         Módulo de sincronización bidireccional entre Nesto y Odoo
+
+        Versión 2.12.1 (2026-12-09):
+        - La Tabla «Ofertas» (ofertas N+M para el carrito de la tienda) se ignora: se
+          contesta 200 sin procesar, igual que PrestashopProductos. Sin esto, una tabla
+          desconocida da error, se reintenta y acaba en la DLQ.
 
         Versión 2.12.0 (2026-11-18):
         - Campos nuevos del mensaje de clientes (NestoAPI#874): Direccion2 -> street2 y
