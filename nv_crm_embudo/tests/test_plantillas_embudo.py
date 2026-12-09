@@ -54,8 +54,18 @@ class TestPlantillasEmbudo(TransactionCase):
         self.assertLess(len(cuerpo.encode('utf-8')), 100 * 1024)
         self.assertIn('PD:', cuerpo, 'Posdata de la app')
         self.assertIn('https://play.google.com/store/apps/details?id=com.nuevavision.nestotiendas', cuerpo)
-        self.assertIn('Para entrar no hay contraseñas: escribe el correo en el que recibes este mensaje '
-                      'y te llegará un código de 6 cifras', cuerpo, 'En la app se entra con un código')
+        entrar = ('Para entrar no hay contraseñas: escribe el correo en el que recibes este mensaje '
+                  'y te llegará un código de 6 cifras')
+        sin_registro = 'tienes protocolos en vídeo de nuestras marcas, que puedes ver sin registrarte.'
+        if lead.nv_ya_compra():
+            self.assertIn(entrar, cuerpo, 'En la app se entra con un código')
+            self.assertIn('Si te pide el NIF, es el que aparece en tus facturas.', cuerpo)
+            self.assertNotIn(sin_registro, cuerpo)
+        else:
+            self.assertIn(sin_registro, cuerpo, 'El lead sin compras usa la app sin identificarse')
+            for sobra in (entrar, 'NIF', 'facturas', 'código de 6 cifras'):
+                self.assertNotIn(sobra, cuerpo, 'Al lead sin compras no se le habla de identificarse')
+        self.assertEqual(cuerpo.count('PD:'), 1, 'Una sola posdata')
         self.assertNotIn('olvidado mi contraseña', cuerpo, 'En la app no existe ese botón')
         self.assertLess(cuerpo.index('PD:'), cuerpo.index('/nv/baja/'), 'La posdata va antes del pie legal')
         self.assertIn('>Contacta con nosotros</a>', cuerpo, 'Botón de contacto (Laura, 06/11)')
