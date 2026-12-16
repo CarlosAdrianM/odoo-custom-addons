@@ -1,6 +1,6 @@
 {
     'name': 'Nesto Sync',
-    'version': '2.12.1',  # 2.12.1: la Tabla «Ofertas» se ignora (ACK sin procesar)
+    'version': '2.12.3',  # 2.12.3: unidades «ml.», «gr.», «g.», «grs» y «cc» reconocidas; las de conteo no avisan
     'summary': 'Sincronización bidireccional de tablas entre Nesto y Odoo via Google Pub/Sub',
     'description': '''
         Módulo de sincronización bidireccional entre Nesto y Odoo
