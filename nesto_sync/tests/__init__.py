@@ -62,4 +62,5 @@ from . import test_bloques_embudo
 from . import test_direccion2
 from . import test_imagen_sin_foto
 from . import test_tablas_ignoradas
+from . import test_imagen_sin_cambios
 from . import test_unidades_medida_alias
