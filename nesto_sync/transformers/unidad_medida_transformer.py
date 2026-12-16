@@ -42,6 +42,32 @@ class UnidadMedidaConfig:
         'ft': {'factor': 0.3048, 'uom_search': ['ft', 'foot', 'pie']},
     }
 
+    # Otras formas de escribir la misma unidad que llegan de Nesto
+    # (el punto final se quita antes: «ml.» → «ml», «gr.» → «gr»)
+    ALIAS = {
+        'grs': 'g',
+        'cc': 'cm3',
+    }
+
+    # Unidades de conteo: el Tamanno es un número de piezas, no un peso, un
+    # volumen ni una longitud, así que no hay nada que mapear ni que avisar
+    CONTEO_UNITS = {
+        'u', 'ud', 'uds', 'un', 'und', 'unds', 'unid', 'unids',
+        'unidad', 'unidades', 'par', 'pares',
+    }
+
+    @classmethod
+    def normalizar(cls, unit_str):
+        """Minúsculas, sin espacios ni punto final, y con los alias resueltos."""
+        if not unit_str:
+            return ''
+        unidad = unit_str.strip().lower().rstrip('.').strip()
+        return cls.ALIAS.get(unidad, unidad)
+
+    @classmethod
+    def es_conteo(cls, unit_str):
+        return cls.normalizar(unit_str) in cls.CONTEO_UNITS
+
     @classmethod
     def get_unit_type(cls, unit_str):
         """
@@ -56,7 +82,7 @@ class UnidadMedidaConfig:
         if not unit_str:
             return None, None
 
-        unit_lower = unit_str.strip().lower()
+        unit_lower = cls.normalizar(unit_str)
 
         # Buscar en unidades de peso
         if unit_lower in cls.PESO_UNITS:
@@ -86,7 +112,7 @@ class UnidadMedidaConfig:
         if not unit_str:
             return []
 
-        unit_lower = unit_str.strip().lower()
+        unit_lower = cls.normalizar(unit_str)
 
         # Buscar en todas las categorías
         for category in [cls.PESO_UNITS, cls.VOLUMEN_UNITS, cls.LONGITUD_UNITS]:
@@ -133,6 +159,9 @@ def transform_unidad_medida_y_tamanno(env, nesto_data):
     unit_type, conversion_factor = UnidadMedidaConfig.get_unit_type(unidad_medida_str)
 
     if not unit_type:
+        if UnidadMedidaConfig.es_conteo(unidad_medida_str):
+            _logger.debug(f"UnidadMedida '{unidad_medida_str}' es de conteo: no se mapean dimensiones")
+            return result
         _logger.warning(f"UnidadMedida '{unidad_medida_str}' no reconocida. No se mapea a ningún campo.")
         return result
 
