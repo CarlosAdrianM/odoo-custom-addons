@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
     GENERADO por doc/correos_embudo/generar_plantillas.py a partir de los HTML de Marketing
-    (Laura Villacieros, 05/11/26). Para cambiar un texto: cambiar el HTML y volver a generar,
+    (Laura Villacieros; 01-03 el 05/11/26, 04-05 el 16/12/26). Para cambiar un texto: cambiar el HTML y volver a generar,
     o editar aquí y copiar el cambio al HTML. Lo que se cambie en la pantalla de Odoo se pierde
     al actualizar el módulo (noupdate="0").
 -->
@@ -402,6 +402,268 @@
                 <tr>
                   <td align="center" bgcolor="#BD052B" style="border-radius:3px;">
                     <a href="https://www.productosdeesteticaypeluqueriaprofesional.com/content/136-contacta-con-nueva-vision-distribuidor-de-estetica-y-peluqueria-profesional-en-madrid?utm_source=embudo&amp;utm_medium=email&amp;utm_campaign=embudo_03&amp;utm_content=contacto" target="_blank" style="display:inline-block; padding:13px 24px; font-size:15px; line-height:20px; font-weight:600; color:#ffffff; text-decoration:none; border:1px solid #BD052B; border-radius:3px;">Contacta con nosotros</a>
+                  </td>
+                </tr>
+              </table>
+              <p style="margin:0; font-size:15px; line-height:23px; color:#333333;">Un saludo,<br/><strong><t t-out="object.user_id.name or 'El equipo de Nueva Visión'"/></strong><br/><span style="color:#777777;">Nueva Visión</span></p>
+              <p style="margin:22px 0 0; padding-top:18px; border-top:1px solid #dddddd; font-size:14px; line-height:22px; color:#555555;"><strong style="color:#222222;">PD:</strong><t t-if="nv_ya_compra"> Tienes los protocolos en vídeo de nuestras marcas en la app de Nueva Visión. Para entrar no hay contraseñas: escribe el correo en el que recibes este mensaje y te llegará un código de 6 cifras (mira en correo no deseado si tarda). Si te pide el NIF, es el que aparece en tus facturas. Descárgala aquí: </t><t t-else=""> En la app de Nueva Visión tienes protocolos en vídeo de nuestras marcas, que puedes ver sin registrarte. Descárgala aquí: </t><a t-att-href="nv_url_app" target="_blank" style="color:#BD052B; font-weight:600; text-decoration:underline;">Android</a></p>
+            </td>
+          </tr>
+
+          <tr>
+            <td style="padding:20px 32px; background-color:#eeeeee; border-bottom:4px solid #BD052B;">
+              <p style="margin:0 0 8px; font-size:11px; line-height:17px; color:#777777; text-align:center;">Recibes este correo porque dejaste tus datos a Nueva Visión para recibir información profesional. Si no quieres recibir más, puedes <a t-att-href="object.nv_url_baja()" target="_blank" style="color:#777777; text-decoration:underline;">darte de baja</a>.</p>
+              <p style="margin:0; font-size:11px; line-height:17px; color:#777777; text-align:center;">Responsable: Nueva Visión, S.A. · CIF A78368255 · C/ Río Tiétar, 11, Polígono Industrial Los Nogales, 28119 Algete (Madrid). Puedes ejercer tus derechos de acceso, rectificación, supresión y oposición respondiendo a este correo.</p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table></div>
+        </field>
+    </record>
+
+    <record id="embudo_correo_04" model="mail.template">
+        <field name="name">Embudo leads 04 · Rojeces y capilares visibles</field>
+        <field name="model_id" ref="crm.model_crm_lead"/>
+        <field name="subject">Rojeces en cabina: ¿qué conviene valorar primero?</field>
+        <field name="email_from">{{ object.nv_email_from_embudo() }}</field>
+        <!-- Sin reply_to: Odoo pone el alias del equipo del lead y la respuesta entra en el lead
+             (ruta probada en #10/#26), que es lo que necesita la rama «ha contestado». -->
+        <field name="email_to">{{ object.email_from }}</field>
+        <field name="use_default_to" eval="False"/>
+        <field name="nv_sin_contactos" eval="True"/>
+        <field name="auto_delete" eval="False"/>
+        <field name="lang">{{ object.lang_id.code or object.partner_id.lang }}</field>
+        <field name="description">Correo del embudo de leads (Marketing). Un solo cierre: FINAL A si el lead no compra todavía, FINAL B si ya compra.</field>
+        <field name="body_html" type="html">
+<div style="margin:0; padding:0; background-color:#f4f4f4; color:#171717; font-family:Poppins, Arial, Helvetica, sans-serif;"><t t-set="nv_img" t-value="object.get_base_url() + '/nv_crm_embudo/static/src/img/'"/><t t-set="nv_nombre" t-value="object.nv_nombre_saludo()"/><t t-set="nv_ya_compra" t-value="object.nv_ya_compra()"/><t t-set="nv_url_app" t-value="object.nv_url_app()"/><div style="display:none; max-height:0; overflow:hidden; opacity:0; color:transparent; mso-hide:all;">
+    Yolanda explica qué observar y qué preguntar antes de elegir un protocolo facial.&#847;&#8204;&#160;&#847;&#8204;&#160;&#847;&#8204;&#160;&#847;&#8204;&#160;
+  </div>
+
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%; background-color:#f4f4f4;">
+    <tr>
+      <td align="center" style="padding:24px 12px;">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%; max-width:600px; table-layout:fixed; background-color:#ffffff; border-collapse:collapse;">
+          <tr>
+            <td align="center" t-attf-background="{{ nv_img }}fondo-geometrico-nv.png" t-attf-style="padding:24px 30px 20px; background-color:#ffffff; background-image:url('{{ nv_img }}fondo-geometrico-nv.png'); background-position:center; background-size:cover;">
+              <a href="https://www.productosdeesteticaypeluqueriaprofesional.com/?utm_source=embudo&amp;utm_medium=email&amp;utm_campaign=embudo_04&amp;utm_content=inicio" target="_blank" style="text-decoration:none;">
+                <img t-attf-src="{{ nv_img }}logo-nueva-vision.png" width="180" alt="Nueva Visión" style="display:block; width:180px; max-width:100%; height:auto; margin:0 auto; border:0;"/>
+              </a>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="content-padding" style="padding:34px 44px 24px;">
+              <p style="margin:0 0 12px; font-size:12px; line-height:18px; font-weight:600; letter-spacing:1.5px; color:#BD052B;">VALORACIÓN ESTÉTICA</p>
+              <h1 class="headline" style="margin:0 0 14px; font-family:INTRO, 'Arial Black', Arial, sans-serif; font-size:32px; line-height:38px; font-weight:800; color:#111111;">Rojeces en cabina: ¿qué conviene valorar primero?</h1>
+              <p style="margin:0; font-size:18px; line-height:27px; color:#666666;">Qué observar cuando una clienta llega con rojeces o capilares visibles.</p>
+            </td>
+          </tr>
+
+          <tr>
+            <td>
+              <a href="https://www.productosdeesteticaypeluqueriaprofesional.com/content/160-pieles-con-rojeces-y-capilares-visibles-como-tratarlas-en-cabina?utm_source=embudo&amp;utm_medium=email&amp;utm_campaign=embudo_04&amp;utm_content=articulo" target="_blank" style="text-decoration:none;">
+                <img t-attf-src="{{ nv_img }}correo-04-rojeces-capilares-visibles.jpg" width="600" alt="Rojeces y capilares visibles en las mejillas" style="display:block; width:100%; max-width:600px; height:auto; border:0;"/>
+              </a>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="content-padding" style="padding:32px 44px 16px;">
+              <p style="margin:0 0 18px; font-size:16px; line-height:26px; color:#333333;">Hola<t t-if="nv_nombre"> <t t-out="nv_nombre"/></t>,</p>
+
+              <p style="margin:0 0 22px; padding:0 0 0 17px; border-left:3px solid #BD052B; font-size:15px; line-height:24px; color:#555555;"><strong style="color:#222222;">¿La rojez ha aparecido hace poco o tu clienta la nota desde hace tiempo?</strong> Esa pregunta puede darte más contexto del que ves a simple vista.</p>
+
+              <p style="margin:0 0 17px; font-size:16px; line-height:26px; color:#333333;">Los capilares visibles y la reactividad cutánea son observaciones distintas. En su guía, Yolanda Pérez Mayoral explica por qué conviene mirar también cómo se siente la piel y cómo responde a los cosméticos que la clienta usa en casa.</p>
+
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%; border-collapse:collapse; background-color:#f7f7f7;">
+                <tr>
+                  <td style="padding:22px 22px 20px;">
+                    <p style="margin:0 0 12px; font-size:15px; line-height:23px; font-weight:600; color:#111111;">Cuatro preguntas para la consulta</p>
+                    <p style="margin:0 0 8px; font-size:15px; line-height:23px; color:#555555;"><span style="color:#BD052B; font-weight:700;">01</span>&#160;&#160;¿Desde cuándo notas las rojeces?</p>
+                    <p style="margin:0 0 8px; font-size:15px; line-height:23px; color:#555555;"><span style="color:#BD052B; font-weight:700;">02</span>&#160;&#160;¿Aparecen siempre en las mismas zonas?</p>
+                    <p style="margin:0 0 8px; font-size:15px; line-height:23px; color:#555555;"><span style="color:#BD052B; font-weight:700;">03</span>&#160;&#160;¿Notas calor, picor o tirantez?</p>
+                    <p style="margin:0; font-size:15px; line-height:23px; color:#555555;"><span style="color:#BD052B; font-weight:700;">04</span>&#160;&#160;¿Qué cosméticos usas y cómo los toleras?</p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <tr>
+            <td align="center" class="content-padding" style="padding:18px 44px 14px;">
+              <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="border-collapse:separate;">
+                <tr>
+                  <td align="center" bgcolor="#BD052B" style="border-radius:3px;">
+                    <a href="https://www.productosdeesteticaypeluqueriaprofesional.com/content/160-pieles-con-rojeces-y-capilares-visibles-como-tratarlas-en-cabina?utm_source=embudo&amp;utm_medium=email&amp;utm_campaign=embudo_04&amp;utm_content=articulo" target="_blank" style="display:inline-block; padding:15px 25px; font-size:15px; line-height:20px; font-weight:600; color:#ffffff; text-decoration:none; border:1px solid #BD052B; border-radius:3px;">Leer la guía sobre rojeces</a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="content-padding" style="padding:7px 44px 33px;">
+              <p style="margin:0; font-size:12px; line-height:20px; color:#777777; text-align:center;">Contenido elaborado a partir de la formación de Yolanda Pérez Mayoral, directora técnica de Nueva Visión.</p>
+            </td>
+          </tr>
+
+          <tr>
+            <td style="padding:0; background-color:#ffffff;">
+              <img t-attf-src="{{ nv_img }}banner-por-que-elegir-nueva-vision.png" width="600" alt="Asesoramiento personalizado, soporte técnico en aparatología, envíos rápidos y seguros, y formación continua" style="display:block; width:100%; max-width:600px; height:auto; border:0;"/>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="content-padding" style="padding:28px 44px 30px; background-color:#f7f7f7; border-top:1px solid #e5e5e5;">
+              <p style="margin:0 0 18px; font-size:12px; line-height:18px; font-weight:600; letter-spacing:1.3px; color:#BD052B;">¿EN QUÉ PODEMOS AYUDARTE?</p>
+
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%; border-collapse:collapse;">
+                <tr>
+                  <td t-if="not nv_ya_compra" width="100%" valign="top" style="width:100%; padding:0;">
+                    <p style="margin:0 0 8px; font-size:16px; line-height:22px; font-weight:600; color:#111111;">Elegir cosmética de cabina</p>
+                    <p style="margin:0; font-size:14px; line-height:22px; color:#555555;">Puedo orientarte si buscas opciones de limpieza suave, hidratación o cosmética calmante para tu centro.</p>
+                  </td>
+                  <td t-else="" width="100%" valign="top" style="width:100%; padding:0;">
+                    <p style="margin:0 0 8px; font-size:16px; line-height:22px; font-weight:600; color:#111111;">Revisar tu selección</p>
+                    <p style="margin:0; font-size:14px; line-height:22px; color:#555555;">Podemos revisar los productos que ya usas y cómo organizas los cuidados en cabina y en casa.</p>
+                  </td>
+                </tr>
+              </table>
+
+              <p style="margin:22px 0 14px; padding-top:20px; border-top:1px solid #dddddd; font-size:15px; line-height:24px; color:#333333;">Responde a este correo y cuéntame qué necesitas, o escríbenos desde la web:</p>
+              <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="border-collapse:separate; margin:0 0 24px;">
+                <tr>
+                  <td align="center" bgcolor="#BD052B" style="border-radius:3px;">
+                    <a href="https://www.productosdeesteticaypeluqueriaprofesional.com/content/136-contacta-con-nueva-vision-distribuidor-de-estetica-y-peluqueria-profesional-en-madrid?utm_source=embudo&amp;utm_medium=email&amp;utm_campaign=embudo_04&amp;utm_content=contacto" target="_blank" style="display:inline-block; padding:13px 24px; font-size:15px; line-height:20px; font-weight:600; color:#ffffff; text-decoration:none; border:1px solid #BD052B; border-radius:3px;">Contacta con nosotros</a>
+                  </td>
+                </tr>
+              </table>
+              <p style="margin:0; font-size:15px; line-height:23px; color:#333333;">Un saludo,<br/><strong><t t-out="object.user_id.name or 'El equipo de Nueva Visión'"/></strong><br/><span style="color:#777777;">Nueva Visión</span></p>
+              <p style="margin:22px 0 0; padding-top:18px; border-top:1px solid #dddddd; font-size:14px; line-height:22px; color:#555555;"><strong style="color:#222222;">PD:</strong><t t-if="nv_ya_compra"> Tienes los protocolos en vídeo de nuestras marcas en la app de Nueva Visión. Para entrar no hay contraseñas: escribe el correo en el que recibes este mensaje y te llegará un código de 6 cifras (mira en correo no deseado si tarda). Si te pide el NIF, es el que aparece en tus facturas. Descárgala aquí: </t><t t-else=""> En la app de Nueva Visión tienes protocolos en vídeo de nuestras marcas, que puedes ver sin registrarte. Descárgala aquí: </t><a t-att-href="nv_url_app" target="_blank" style="color:#BD052B; font-weight:600; text-decoration:underline;">Android</a></p>
+            </td>
+          </tr>
+
+          <tr>
+            <td style="padding:20px 32px; background-color:#eeeeee; border-bottom:4px solid #BD052B;">
+              <p style="margin:0 0 8px; font-size:11px; line-height:17px; color:#777777; text-align:center;">Recibes este correo porque dejaste tus datos a Nueva Visión para recibir información profesional. Si no quieres recibir más, puedes <a t-att-href="object.nv_url_baja()" target="_blank" style="color:#777777; text-decoration:underline;">darte de baja</a>.</p>
+              <p style="margin:0; font-size:11px; line-height:17px; color:#777777; text-align:center;">Responsable: Nueva Visión, S.A. · CIF A78368255 · C/ Río Tiétar, 11, Polígono Industrial Los Nogales, 28119 Algete (Madrid). Puedes ejercer tus derechos de acceso, rectificación, supresión y oposición respondiendo a este correo.</p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table></div>
+        </field>
+    </record>
+
+    <record id="embudo_correo_05" model="mail.template">
+        <field name="name">Embudo leads 05 · Celulitis en la primera consulta</field>
+        <field name="model_id" ref="crm.model_crm_lead"/>
+        <field name="subject">Celulitis en cabina: ¿qué valorar en la primera consulta?</field>
+        <field name="email_from">{{ object.nv_email_from_embudo() }}</field>
+        <!-- Sin reply_to: Odoo pone el alias del equipo del lead y la respuesta entra en el lead
+             (ruta probada en #10/#26), que es lo que necesita la rama «ha contestado». -->
+        <field name="email_to">{{ object.email_from }}</field>
+        <field name="use_default_to" eval="False"/>
+        <field name="nv_sin_contactos" eval="True"/>
+        <field name="auto_delete" eval="False"/>
+        <field name="lang">{{ object.lang_id.code or object.partner_id.lang }}</field>
+        <field name="description">Correo del embudo de leads (Marketing). Un solo cierre: FINAL A si el lead no compra todavía, FINAL B si ya compra.</field>
+        <field name="body_html" type="html">
+<div style="margin:0; padding:0; background-color:#f4f4f4; color:#171717; font-family:Poppins, Arial, Helvetica, sans-serif;"><t t-set="nv_img" t-value="object.get_base_url() + '/nv_crm_embudo/static/src/img/'"/><t t-set="nv_nombre" t-value="object.nv_nombre_saludo()"/><t t-set="nv_ya_compra" t-value="object.nv_ya_compra()"/><t t-set="nv_url_app" t-value="object.nv_url_app()"/><div style="display:none; max-height:0; overflow:hidden; opacity:0; color:transparent; mso-hide:all;">
+    Qué observar y qué preguntar para orientar la consulta y acordar un objetivo realista.&#847;&#8204;&#160;&#847;&#8204;&#160;&#847;&#8204;&#160;&#847;&#8204;&#160;
+  </div>
+
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%; background-color:#f4f4f4;">
+    <tr>
+      <td align="center" style="padding:24px 12px;">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%; max-width:600px; table-layout:fixed; background-color:#ffffff; border-collapse:collapse;">
+          <tr>
+            <td align="center" t-attf-background="{{ nv_img }}fondo-geometrico-nv.png" t-attf-style="padding:24px 30px 20px; background-color:#ffffff; background-image:url('{{ nv_img }}fondo-geometrico-nv.png'); background-position:center; background-size:cover;">
+              <a href="https://www.productosdeesteticaypeluqueriaprofesional.com/?utm_source=embudo&amp;utm_medium=email&amp;utm_campaign=embudo_05&amp;utm_content=inicio" target="_blank" style="text-decoration:none;">
+                <img t-attf-src="{{ nv_img }}logo-nueva-vision.png" width="180" alt="Nueva Visión" style="display:block; width:180px; max-width:100%; height:auto; margin:0 auto; border:0;"/>
+              </a>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="content-padding" style="padding:34px 44px 24px;">
+              <p style="margin:0 0 12px; font-size:12px; line-height:18px; font-weight:600; letter-spacing:1.5px; color:#BD052B;">VALORACIÓN ESTÉTICA CORPORAL</p>
+              <h1 class="headline" style="margin:0 0 14px; font-family:INTRO, 'Arial Black', Arial, sans-serif; font-size:32px; line-height:38px; font-weight:800; color:#111111;">Celulitis en cabina: ¿qué valorar en la primera consulta?</h1>
+              <p style="margin:0; font-size:18px; line-height:27px; color:#666666;">Cómo enfocar la primera consulta corporal y acordar un objetivo con tu clienta.</p>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="content-padding" style="padding:32px 44px 16px;">
+              <p style="margin:0 0 18px; font-size:16px; line-height:26px; color:#333333;">Hola<t t-if="nv_nombre"> <t t-out="nv_nombre"/></t>,</p>
+
+              <p style="margin:0 0 22px; padding:0 0 0 17px; border-left:3px solid #BD052B; font-size:15px; line-height:24px; color:#555555;"><strong style="color:#222222;">Cuando una clienta te consulta por la celulitis, ¿qué le gustaría mejorar?</strong> Su respuesta te ayuda a entender qué espera de las sesiones.</p>
+
+              <p style="margin:0 0 17px; font-size:16px; line-height:26px; color:#333333;">En la primera consulta, observa en qué zonas se aprecia y cómo es la textura de la piel. Pregunta qué ha probado y qué espera conseguir. Con esa información podéis acordar un objetivo realista y decidir qué vais a revisar en el seguimiento.</p>
+
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%; border-collapse:collapse; background-color:#f7f7f7;">
+                <tr>
+                  <td style="padding:22px 22px 20px;">
+                    <p style="margin:0 0 12px; font-size:15px; line-height:23px; font-weight:600; color:#111111;">Cuatro preguntas para la consulta</p>
+                    <p style="margin:0 0 8px; font-size:15px; line-height:23px; color:#555555;"><span style="color:#BD052B; font-weight:700;">01</span>&#160;&#160;¿En qué zonas te gustaría centrarte?</p>
+                    <p style="margin:0 0 8px; font-size:15px; line-height:23px; color:#555555;"><span style="color:#BD052B; font-weight:700;">02</span>&#160;&#160;¿Cuándo empezaste a notar los cambios en la textura de la piel?</p>
+                    <p style="margin:0 0 8px; font-size:15px; line-height:23px; color:#555555;"><span style="color:#BD052B; font-weight:700;">03</span>&#160;&#160;¿Qué cuidados o tratamientos has probado?</p>
+                    <p style="margin:0; font-size:15px; line-height:23px; color:#555555;"><span style="color:#BD052B; font-weight:700;">04</span>&#160;&#160;¿Qué cambio considerarías una mejora?</p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <tr>
+            <td align="center" class="content-padding" style="padding:18px 44px 14px;">
+              <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="border-collapse:separate;">
+                <tr>
+                  <td align="center" bgcolor="#BD052B" style="border-radius:3px;">
+                    <a href="https://www.productosdeesteticaypeluqueriaprofesional.com/content/84-formacion-estetica-diagnostico-de-celulitis?utm_source=embudo&amp;utm_medium=email&amp;utm_campaign=embudo_05&amp;utm_content=articulo" target="_blank" style="display:inline-block; padding:15px 25px; font-size:15px; line-height:20px; font-weight:600; color:#ffffff; text-decoration:none; border:1px solid #BD052B; border-radius:3px;">Leer la guía de valoración corporal</a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="content-padding" style="padding:7px 44px 33px;">
+              <p style="margin:0; font-size:12px; line-height:20px; color:#777777; text-align:center;">Contenido elaborado a partir de la formación de Yolanda Pérez Mayoral, directora técnica de Nueva Visión.</p>
+            </td>
+          </tr>
+
+          <tr>
+            <td style="padding:0; background-color:#ffffff;">
+              <img t-attf-src="{{ nv_img }}banner-por-que-elegir-nueva-vision.png" width="600" alt="Asesoramiento personalizado, soporte técnico en aparatología, envíos rápidos y seguros, y formación continua" style="display:block; width:100%; max-width:600px; height:auto; border:0;"/>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="content-padding" style="padding:28px 44px 30px; background-color:#f7f7f7; border-top:1px solid #e5e5e5;">
+              <p style="margin:0 0 18px; font-size:12px; line-height:18px; font-weight:600; letter-spacing:1.3px; color:#BD052B;">¿EN QUÉ PODEMOS AYUDARTE?</p>
+
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%; border-collapse:collapse;">
+                <tr>
+                  <td t-if="not nv_ya_compra" width="100%" valign="top" style="width:100%; padding:0;">
+                    <p style="margin:0 0 8px; font-size:16px; line-height:22px; font-weight:600; color:#111111;">Preparar tu selección corporal</p>
+                    <p style="margin:0; font-size:14px; line-height:22px; color:#555555;">Si buscas cosmética corporal para tu centro, puedo ayudarte a elegir con qué referencias empezar.</p>
+                  </td>
+                  <td t-else="" width="100%" valign="top" style="width:100%; padding:0;">
+                    <p style="margin:0 0 8px; font-size:16px; line-height:22px; font-weight:600; color:#111111;">Aprovechar tu cosmética corporal</p>
+                    <p style="margin:0; font-size:14px; line-height:22px; color:#555555;">Podemos revisar cómo encajan los productos que ya utilizas en tus servicios corporales y en el cuidado en casa.</p>
+                  </td>
+                </tr>
+              </table>
+
+              <p style="margin:22px 0 14px; padding-top:20px; border-top:1px solid #dddddd; font-size:15px; line-height:24px; color:#333333;">Responde a este correo y cuéntame qué necesitas, o escríbenos desde la web:</p>
+              <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="border-collapse:separate; margin:0 0 24px;">
+                <tr>
+                  <td align="center" bgcolor="#BD052B" style="border-radius:3px;">
+                    <a href="https://www.productosdeesteticaypeluqueriaprofesional.com/content/136-contacta-con-nueva-vision-distribuidor-de-estetica-y-peluqueria-profesional-en-madrid?utm_source=embudo&amp;utm_medium=email&amp;utm_campaign=embudo_05&amp;utm_content=contacto" target="_blank" style="display:inline-block; padding:13px 24px; font-size:15px; line-height:20px; font-weight:600; color:#ffffff; text-decoration:none; border:1px solid #BD052B; border-radius:3px;">Contacta con nosotros</a>
                   </td>
                 </tr>
               </table>

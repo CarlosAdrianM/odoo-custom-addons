@@ -69,13 +69,15 @@ Pasar a «Ganado» a mano sigue permitido; si se quiere impedir, es una decisió
 
 ## Correos del embudo de leads
 
-Tres plantillas `mail.template` sobre `crm.lead`, hechas con los HTML de Marketing (Laura Villacieros, 05/11/26):
+Cinco plantillas `mail.template` sobre `crm.lead`, hechas con los HTML de Marketing (Laura Villacieros; 01-03 el 05/11/26, 04-05 el 16/12/26):
 
 | xml_id | Asunto | Guía que enlaza |
 | --- | --- | --- |
 | `nv_crm_embudo.embudo_correo_01` | Antes de tratar el acné, hay algo que conviene mirar | Acné en cabina |
 | `nv_crm_embudo.embudo_correo_02` | NAD, PDRN y exosomas: no hacen lo mismo | NAD, PDRN y exosomas |
 | `nv_crm_embudo.embudo_correo_03` | Microdermoabrasión: la potencia no se elige por costumbre | Microdermoabrasión con punta de diamante |
+| `nv_crm_embudo.embudo_correo_04` | Rojeces en cabina: ¿qué conviene valorar primero? | Pieles con rojeces y capilares visibles |
+| `nv_crm_embudo.embudo_correo_05` | Celulitis en cabina: ¿qué valorar en la primera consulta? | Diagnóstico de celulitis |
 
 En Odoo: Ajustes › Técnico › Correo electrónico › Plantillas, buscando «Embudo leads».
 

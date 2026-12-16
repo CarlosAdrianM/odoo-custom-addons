@@ -13,6 +13,8 @@ PLANTILLAS = [
     ('nv_crm_embudo.embudo_correo_01', 'Ordenar un caso', 'Revisar opciones'),
     ('nv_crm_embudo.embudo_correo_02', 'Elegir un activo', 'Revisar protocolos'),
     ('nv_crm_embudo.embudo_correo_03', 'Elegir aparatología', 'Aprovechar el equipo'),
+    ('nv_crm_embudo.embudo_correo_04', 'Elegir cosmética de cabina', 'Revisar tu selección'),
+    ('nv_crm_embudo.embudo_correo_05', 'Preparar tu selección corporal', 'Aprovechar tu cosmética corporal'),
 ]
 
 
@@ -151,7 +153,8 @@ class TestPlantillasEmbudo(TransactionCase):
         for numero, (xml_id, _a, _b) in enumerate(PLANTILLAS, start=1):
             cuerpo = self._cuerpo(xml_id, lead)
             enlaces = re.findall(r'href="(%s[^"]*)"' % re.escape(tienda), cuerpo)
-            self.assertGreaterEqual(len(enlaces), 4, xml_id)
+            # Logo, botón de la guía y contacto; uno más si lleva foto principal (el 05 no la lleva)
+            self.assertGreaterEqual(len(enlaces), 3, xml_id)
             contenidos = set()
             for enlace in enlaces:
                 enlace = enlace.replace('&amp;', '&')

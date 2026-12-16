@@ -38,7 +38,17 @@ CORREOS = [
     ('embudo_correo_02', '02-nad-pdrn-exosomas.html', '02', 'Embudo leads 02 · NAD, PDRN y exosomas'),
     ('embudo_correo_03', '03-microdermoabrasion-punta-diamante.html', '03',
      'Embudo leads 03 · Microdermoabrasión con punta de diamante'),
+    ('embudo_correo_04', '04-rojeces-y-capilares-visibles.html', '04', 'Embudo leads 04 · Rojeces y capilares visibles'),
+    ('embudo_correo_05', '05-celulitis-primera-consulta.html', '05', 'Embudo leads 05 · Celulitis en la primera consulta'),
 ]
+
+# Fotos principales que no se cargan de la tienda sino de una copia JPG en static/src/img/.
+# La del 04 es en la tienda un .webp de 2,4 MB: Outlook de escritorio no pinta webp y pesa
+# demasiado para un correo. (El 03 también enlaza un .webp; no se toca: ya está enviándose.)
+FOTOS_PROPIAS = {
+    'https://productosdeesteticaypeluqueriaprofesional.com/img/cms/Blog/piel-rojeces-capilares-visibles.webp':
+        'correo-04-rojeces-capilares-visibles.jpg',
+}
 
 # Etiquetas de campaña de los enlaces a la tienda. utm_medium tiene que ser «email»: es lo que
 # Google Analytics 4 clasifica en el canal «Email»; con otra palabra cae en «Sin asignar».
@@ -83,6 +93,10 @@ PIE_LEGAL = '''<td style="padding:20px 32px; background-color:#eeeeee; border-bo
               <p style="margin:0 0 8px; font-size:11px; line-height:17px; color:#777777; text-align:center;">Recibes este correo porque dejaste tus datos a Nueva Visión para recibir información profesional. Si no quieres recibir más, puedes <a t-att-href="object.nv_url_baja()" target="_blank" style="color:#777777; text-decoration:underline;">darte de baja</a>.</p>
               <p style="margin:0; font-size:11px; line-height:17px; color:#777777; text-align:center;">Responsable: Nueva Visión, S.A. · CIF A78368255 · C/ Río Tiétar, 11, Polígono Industrial Los Nogales, 28119 Algete (Madrid). Puedes ejercer tus derechos de acceso, rectificación, supresión y oposición respondiendo a este correo.</p>
             </td>'''
+
+# Desde el correo 04 Marketing ya no deja la fila del aviso: solo este comentario.
+COMENTARIO_PIE = '<!-- Odoo incorpora el pie legal y el enlace de baja. -->'
+FILA_PIE = '<tr>\n            %s\n          </tr>' % PIE_LEGAL
 
 AVISO_PIE = re.compile(
     r'<td[^>]*>\s*<p[^>]*>El enlace de baja y el pie legal se incorporan automáticamente desde Odoo\.</p>\s*</td>')
@@ -152,7 +166,11 @@ def convertir(origen, preencabezado, numero):
                      cuerpo, '%s: fin de la firma' % origen.name)
     cuerpo = una_vez(re.escape(RESPONDE), lambda m: RESPONDE_CON_BOTON, cuerpo,
                      '%s: invitación a responder' % origen.name)
-    cuerpo = una_vez(AVISO_PIE.pattern, lambda m: PIE_LEGAL, cuerpo, '%s: aviso del pie' % origen.name)
+    if COMENTARIO_PIE in cuerpo:
+        cuerpo = una_vez(re.escape(COMENTARIO_PIE), lambda m: FILA_PIE, cuerpo,
+                         '%s: comentario del pie' % origen.name)
+    else:
+        cuerpo = una_vez(AVISO_PIE.pattern, lambda m: PIE_LEGAL, cuerpo, '%s: aviso del pie' % origen.name)
     cuerpo = re.sub(r'<!--.*?-->\s*', '', cuerpo, flags=re.S)
 
     # Firma antes que el saludo: [NOMBRE] es prefijo de [NOMBRE DE LA VENDEDORA]
@@ -166,6 +184,9 @@ def convertir(origen, preencabezado, numero):
     cuerpo = re.sub(r'\b(src|background)="assets/([^"]+)"', r't-attf-\1="{{ nv_img }}\2"', cuerpo)
     cuerpo = re.sub(r'\bstyle="([^"]*)url\(\'assets/([^\']+)\'\)([^"]*)"',
                     lambda m: 't-attf-style="%surl(\'{{ nv_img }}%s\')%s"' % m.groups(), cuerpo)
+
+    for url, fichero in FOTOS_PROPIAS.items():
+        cuerpo = cuerpo.replace('src="%s"' % url, 't-attf-src="{{ nv_img }}%s"' % fichero)
 
     cuerpo = etiquetar_enlaces(cuerpo, numero, origen.name)
 
@@ -241,7 +262,7 @@ def main():
     contenido = '''<?xml version="1.0" encoding="utf-8"?>
 <!--
     GENERADO por doc/correos_embudo/generar_plantillas.py a partir de los HTML de Marketing
-    (Laura Villacieros, 05/11/26). Para cambiar un texto: cambiar el HTML y volver a generar,
+    (Laura Villacieros; 01-03 el 05/11/26, 04-05 el 16/12/26). Para cambiar un texto: cambiar el HTML y volver a generar,
     o editar aquí y copiar el cambio al HTML. Lo que se cambie en la pantalla de Odoo se pierde
     al actualizar el módulo (noupdate="0").
 -->
