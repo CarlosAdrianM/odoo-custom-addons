@@ -30,6 +30,16 @@
 - **Asunto alternativo A:** Punta de diamante: no utilices la misma potencia en todo el rostro
 - **Asunto alternativo B:** Punta, vacío y maniobra: cómo personalizar la microdermoabrasión
 
+## Correo 04 — Rojeces y capilares visibles
+
+- **Asunto:** Rojeces en cabina: ¿qué conviene valorar primero?
+- **Preencabezado:** Yolanda explica qué observar y qué preguntar antes de elegir un protocolo facial.
+
+## Correo 05 — Celulitis y primera consulta
+
+- **Asunto:** Celulitis en cabina: ¿qué valorar en la primera consulta?
+- **Preencabezado:** Qué observar y qué preguntar para orientar la consulta y acordar un objetivo realista.
+
 ## Firma y envío propuestos
 
 - **Nombre visible del remitente:** Nueva Visión | [NOMBRE DE LA VENDEDORA]
